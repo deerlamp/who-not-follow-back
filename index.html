@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>X Non-Follower Checker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f7f9fc;
+      color: #0f1419;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      max-width: 560px;
+      width: 100%;
+      padding: 40px;
+    }
+    .logo { font-size: 40px; margin-bottom: 12px; }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0f1419;
+    }
+    .subtitle {
+      color: #536471;
+      font-size: 15px;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .steps li::before {
+      content: counter(step);
+      background: #1d9bf0;
+      color: #fff;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .steps li a {
+      color: #1d9bf0;
+      text-decoration: none;
+    }
+    .steps li a:hover { text-decoration: underline; }
+    .bookmarklet-wrap {
+      background: #f7f9fc;
+      border: 2px dashed #1d9bf0;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .bookmarklet-wrap p {
+      font-size: 13px;
+      color: #536471;
+      margin-bottom: 14px;
+    }
+    .bookmarklet-btn {
+      display: inline-block;
+      background: #1d9bf0;
+      color: #fff !important;
+      text-decoration: none !important;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 8px rgba(29,155,240,0.4);
+      transition: background 0.2s;
+    }
+    .bookmarklet-btn:hover { background: #1a8cd8; }
+    .hint {
+      font-size: 12px;
+      color: #536471;
+      margin-top: 10px;
+    }
+    .faq {
+      border-top: 1px solid #eff3f4;
+      padding-top: 24px;
+    }
+    .faq h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #536471;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+    .faq-item { margin-bottom: 14px; font-size: 14px; }
+    .faq-item strong { display: block; margin-bottom: 3px; }
+    .faq-item span { color: #536471; line-height: 1.5; }
+    .privacy {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: #536471;
+    }
+    .privacy span { color: #1d9bf0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🐦</div>
+    <h1>X Non-Follower Checker</h1>
+    <p class="subtitle">Find out who in your following list isn't following you back — for free, with no login required.</p>
+    <ol class="steps">
+      <li>Drag the button below to your <strong>bookmarks bar</strong> (the bar just below your address bar).</li>
+      <li>Go to your X following page:<br>
+        <a href="https://x.com/YOUR_HANDLE/following" target="_blank">x.com/<strong>YOUR_HANDLE</strong>/following</a>
+      </li>
+      <li>Click the <strong>🔍 Check Non-Followers</strong> bookmark. The scan runs automatically!</li>
+    </ol>
+    <div class="bookmarklet-wrap">
+      <p>👇 Drag this button to your bookmarks bar</p>
+      <a class="bookmarklet-btn" id="bookmarklet" href="#">🔍 Check Non-Followers</a>
+      <p class="hint">Can't drag? <a href="#" id="copy-btn" style="color:#1d9bf0">Click here to copy the code</a> and save it manually.</p>
+    </div>
+    <div class="faq">
+      <h3>FAQ</h3>
+      <div class="faq-item">
+        <strong>Does this collect or store my data?</strong>
+        <span>No. The script runs entirely in your browser. Nothing is sent to any server.</span>
+      </div>
+      <div class="faq-item">
+        <strong>How long does the scan take?</strong>
+        <span>About 2–5 minutes depending on how many accounts you follow. Just leave the tab open.</span>
+      </div>
+      <div class="faq-item">
+        <strong>Why do I need to be on my following page?</strong>
+        <span>The script reads the "Follows you" label that X shows on that page. It only works there.</span>
+      </div>
+      <div class="faq-item">
+        <strong>Does it work on Firefox / Safari?</strong>
+        <span>Yes — bookmarklets work in all major browsers.</span>
+      </div>
+    </div>
+    <p class="privacy">🔒 100% private &nbsp;·&nbsp; <span>No login</span> &nbsp;·&nbsp; No data collected</p>
+  </div>
+  <script>
+    // The bookmarklet script (unminified for clarity, will be minified below)
+    const script = `(function(){
+      window._aFU=new Map();
+      window._nFB=new Map();
+      function collect(){
+        document.querySelectorAll('[data-testid="UserCell"]').forEach(function(cell){
+          var text=cell.innerText;
+          var lines=text.split('\\\\n').filter(function(l){return l.trim();});
+          var followsYou=text.includes('Follows you');
+          var links=cell.querySelectorAll('a[href^="/"]');
+          var handle='';
+          for(var i=0;i<links.length;i++){
+            var href=links[i].getAttribute('href');
+            if(href&&href.match(/^\\\\/[^\\\\/]+$/)&&!href.includes('photo')){handle=href.replace('/','@');break;}
+          }
+          var sec=cell.closest('[aria-label]');
+          var secLabel=sec?(sec.getAttribute('aria-label')||''):'';
+          if(secLabel!=='Who to follow'&&handle){
+            window._aFU.set(handle,{d:lines[0]||'',h:handle,f:followsYou});
+            if(!followsYou)window._nFB.set(handle,{d:lines[0]||'',h:handle});
+          }
+        });
+      }
+      var el=document.getElementById('nfb-overlay');
+      if(el)el.remove();
+      var overlay=document.createElement('div');
+      overlay.id='nfb-overlay';
+      overlay.style.cssText='position:fixed;top:20px;right:20px;z-index:99999;background:#fff;border:2px solid #1d9bf0;border-radius:14px;padding:18px 22px;font-family:-apple-system,sans-serif;font-size:14px;box-shadow:0 4px 24px rgba(0,0,0,0.15);max-width:340px;max-height:80vh;overflow-y:auto;';
+      overlay.innerHTML='<div style="font-weight:700;color:#1d9bf0;margin-bottom:8px">🔍 Scanning...</div><div id="nfb-status" style="color:#536471">Starting scan...</div>';
+      document.body.appendChild(overlay);
+      window.scrollTo(0,0);
+      setTimeout(function(){
+        collect();
+        var lastY=window.scrollY;
+        var stuck=0;
+        var iv=setInterval(function(){
+          window.scrollBy(0,600);
+          collect();
+          var total=window._aFU.size;
+          var nfb=window._nFB.size;
+          var statusEl=document.getElementById('nfb-status');
+          if(statusEl)statusEl.innerText='Scanned: '+total+' accounts\\\\nNot following back: '+nfb;
+          if(window.scrollY===lastY){
+            stuck++;
+            if(stuck>10){
+              clearInterval(iv);
+              var results=Array.from(window._nFB.values());
+              var html='<div style="font-weight:700;color:#1d9bf0;margin-bottom:6px">✅ Scan complete</div>';
+              html+='<div style="color:#536471;font-size:12px;margin-bottom:10px">'+results.length+' not following back out of '+window._aFU.size+' scanned</div>';
+              html+='<hr style="border:none;border-top:1px solid #eff3f4;margin:10px 0">';
+              if(results.length===0){
+                html+='<div style="color:#00ba7c">🎉 Everyone follows you back!</div>';
+              } else {
+                results.forEach(function(u,i){
+                  html+='<div style="margin:6px 0;display:flex;align-items:center;gap:6px">'+(i+1)+'. <a href="https://x.com/'+u.h.replace("@","")+'" target="_blank" style="color:#1d9bf0;text-decoration:none;font-weight:600">'+u.d+'</a> <span style="color:#536471;font-size:12px">'+u.h+'</span></div>';
+                });
+              }
+              html+='<button onclick="document.getElementById(\\'nfb-overlay\\').remove()" style="margin-top:12px;padding:6px 16px;background:#1d9bf0;color:#fff;border:none;border-radius:9999px;cursor:pointer;font-size:13px;font-weight:600">Close</button>';
+              overlay.innerHTML=html;
+            }
+          } else {
+            stuck=0;
+            lastY=window.scrollY;
+          }
+        },300);
+      },1000);
+    })();`;
+    // Set the bookmarklet href
+    document.getElementById('bookmarklet').href = 'javascript:' + encodeURIComponent(script);
+    // Copy button fallback
+    document.getElementById('copy-btn').addEventListener('click', function(e) {
+      e.preventDefault();
+      navigator.clipboard.writeText('javascript:' + encodeURIComponent(script)).then(function() {
+        document.getElementById('copy-btn').innerText = '✅ Copied! Now create a new bookmark and paste as the URL.';
+      });
+    });
+  </script>
+</body>
+</html>
